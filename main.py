@@ -17,6 +17,7 @@ static = StaticFiles(directory='./static')
 app.mount('/static', static)
 
 
-@app.get('/')
-def index(request: Request):
-    return 'hi'
+@app.get('/login')
+def login(request: Request):
+    return templates.TemplateResponse(request, 'login.html')
+
